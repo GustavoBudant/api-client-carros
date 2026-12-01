@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# API Client de Carros
 
-## Getting Started
+CRUD completo de carros consumindo a API do [mockapi.io](https://mockapi.io), construído com **Next.js**, **TypeScript**, **Tailwind CSS** e **shadcn/ui**.
 
-First, run the development server:
+O recurso `carro` possui os campos `id`, `marca` e `modelo`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Links
+
+- **Produção:** _preencher após o deploy na Vercel_
+- **Repositório:** _preencher com a URL do GitHub_
+- **API (mockapi.io):** _preencher com a URL do recurso_
+
+## Funcionalidades
+
+- Listagem dos carros cadastrados (com estado de carregamento e erro);
+- Cadastro de um novo carro em modal, com validação dos campos;
+- Edição de um carro existente;
+- Exclusão com confirmação;
+- Feedback das operações via toast.
+
+## Stack
+
+| Tecnologia   | Uso                                  |
+| ------------ | ------------------------------------ |
+| Next.js 16   | App Router, Server e Client Components |
+| TypeScript   | Tipagem da aplicação e do cliente de API |
+| Tailwind CSS | Estilização                          |
+| shadcn/ui    | Componentes de interface             |
+| Sonner       | Notificações (toasts)                |
+
+## API
+
+A aplicação consome um recurso do mockapi.io no formato:
+
+```
+https://<seu-projeto>.mockapi.io/api/v1/carros
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Operação | Método   | Endpoint         | Corpo enviado          |
+| -------- | -------- | ---------------- | ---------------------- |
+| Listar   | `GET`    | `/carros`        | —                      |
+| Criar    | `POST`   | `/carros`        | `{ "marca", "modelo" }` |
+| Alterar  | `PUT`    | `/carros/:id`    | `{ "marca", "modelo" }` |
+| Excluir  | `DELETE` | `/carros/:id`    | —                      |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Como rodar localmente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Pré-requisitos: Node.js 20+ e npm.
 
-## Learn More
+```bash
+# 1. Clone o repositório
+git clone <url-do-repositorio>
+cd api-client-carros
 
-To learn more about Next.js, take a look at the following resources:
+# 2. Instale as dependências
+npm install
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 3. Configure a variável de ambiente
+cp .env.example .env.local
+# edite .env.local e informe a URL do recurso do mockapi.io
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# 4. Rode em modo de desenvolvimento
+npm run dev
+```
 
-## Deploy on Vercel
+Acesse [http://localhost:3000](http://localhost:3000).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Variável de ambiente
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variável                | Descrição                                                    |
+| ----------------------- | ------------------------------------------------------------ |
+| `NEXT_PUBLIC_API_URL`   | URL completa do recurso `carros` no mockapi.io, **incluindo** o nome do recurso. |
+
+Exemplo:
+
+```env
+NEXT_PUBLIC_API_URL="https://67a1b2c3d4e5f6.mockapi.io/api/v1/carros"
+```
+
+## Deploy na Vercel
+
+1. Importe o repositório em [vercel.com/new](https://vercel.com/new).
+2. Em **Environment Variables**, adicione `NEXT_PUBLIC_API_URL` com a URL do mockapi.io.
+3. Clique em **Deploy**. A URL de produção será algo como `https://api-client-carros.vercel.app`.
+
+Alternativamente, via CLI:
+
+```bash
+npm i -g vercel
+vercel login
+vercel link
+vercel env add NEXT_PUBLIC_API_URL production
+vercel --prod
+```
+
+## Estrutura do projeto
+
+```
+src/
+├── app/
+│   ├── layout.tsx          # Layout raiz + Toaster
+│   └── page.tsx            # Página inicial
+├── components/
+│   ├── carros/
+│   │   ├── carros-view.tsx      # Estado e orquestração do CRUD
+│   │   ├── carros-table.tsx     # Tabela de listagem
+│   │   ├── carro-form-dialog.tsx # Modal de criação/edição
+│   │   └── carro-delete-dialog.tsx # Confirmação de exclusão
+│   └── ui/                 # Componentes shadcn/ui
+└── lib/
+    └── api/
+        └── carros.ts       # Cliente da API (GET, POST, PUT, DELETE)
+```
+
+## Scripts
+
+```bash
+npm run dev     # ambiente de desenvolvimento
+npm run build   # build de produção
+npm run start   # servir o build de produção
+npm run lint    # lint
+```
