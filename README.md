@@ -7,7 +7,7 @@ O recurso `carro` possui os campos `id`, `marca` e `modelo`.
 ## Links
 
 - **Produção:** _preencher após o deploy na Vercel_
-- **Repositório:** _preencher com a URL do GitHub_
+- **Repositório:** https://github.com/GustavoBudant/api-client-carros
 - **API (mockapi.io):** _preencher com a URL do recurso_
 
 ## Funcionalidades
