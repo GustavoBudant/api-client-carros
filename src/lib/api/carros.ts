@@ -21,7 +21,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
 async function request<T>(path = "", init?: RequestInit): Promise<T> {
   if (!API_URL) {
     throw new ApiError(
-      "A variável NEXT_PUBLIC_API_URL não foi configurada. Defina a URL do recurso no mockapi.io (ex.: https://seu-projeto.mockapi.io/api/v1/carros).",
+      "A variável NEXT_PUBLIC_API_URL não foi configurada. Defina a URL do recurso no mockapi.io (ex.: https://seu-projeto.mockapi.io/carros).",
     );
   }
 

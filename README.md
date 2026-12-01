@@ -18,6 +18,30 @@ O recurso `carro` possui os campos `id`, `marca` e `modelo`.
 - Exclusão com confirmação;
 - Feedback das operações via toast.
 
+## Conceitos da aula neste projeto
+
+| Conceito | Onde aparece |
+| -------- | ------------ |
+| API RESTful, recurso e endpoint | recurso `carros` no mockapi.io |
+| `GET` (listar) | `listCarros()` em `src/lib/api/carros.ts` |
+| `POST` (criar) | `createCarro()`, chamado por `handleSave` |
+| `PUT` (atualizar) | `updateCarro()`, chamado por `handleSave` |
+| `DELETE` (excluir) | `deleteCarro()`, chamado por `handleDelete` |
+| `fetch` + `response.json()` | função `request()` em `src/lib/api/carros.ts` |
+| `JSON.stringify` + `Content-Type` | `createCarro()` e `updateCarro()` |
+| `"use client"` e eventos `onClick` | `carros-view.tsx` e diálogos em `src/components/carros` |
+| Objetos/arrays JS x JSON | tipo `Carro` e lista `Carro[]` |
+| shadcn/ui | `src/components/ui` (Button, Table, Dialog, AlertDialog) |
+| Tailwind CSS | classes utilitárias em todas as telas |
+
+### Roteiro rápido de apresentação
+
+1. Abrir a página e mostrar a listagem carregada via `GET`.
+2. Clicar em "Novo carro", preencher e salvar — explicar o `POST` com `JSON.stringify`.
+3. Editar o registro criado — explicar o `PUT` com o `id` na URL.
+4. Excluir o registro — explicar o `DELETE` com o `id` na URL.
+5. Abrir `src/lib/api/carros.ts` e mostrar a função `request()`, que centraliza `fetch`, cabeçalhos, tratamento de erros e `response.json()`.
+
 ## Stack
 
 | Tecnologia   | Uso                                  |
@@ -33,8 +57,10 @@ O recurso `carro` possui os campos `id`, `marca` e `modelo`.
 A aplicação consome um recurso do mockapi.io no formato:
 
 ```
-https://<seu-projeto>.mockapi.io/api/v1/carros
+https://<seu-projeto>.mockapi.io/carros
 ```
+
+> Alguns projetos do mockapi.io incluem `/api/v1` antes do recurso (ex.: `https://<seu-projeto>.mockapi.io/api/v1/carros`). Use exatamente a URL exibida no painel do mockapi.
 
 | Operação | Método   | Endpoint         | Corpo enviado          |
 | -------- | -------- | ---------------- | ---------------------- |
@@ -74,7 +100,7 @@ Acesse [http://localhost:3000](http://localhost:3000).
 Exemplo:
 
 ```env
-NEXT_PUBLIC_API_URL="https://67a1b2c3d4e5f6.mockapi.io/api/v1/carros"
+NEXT_PUBLIC_API_URL="https://67a1b2c3d4e5f6.mockapi.io/carros"
 ```
 
 ## Deploy na Vercel
